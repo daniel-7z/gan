@@ -1,0 +1,10 @@
+# OpenClaw workspace - private/sensitive
+MEMORY.md
+memory/
+USER.md
+TOOLS.md
+HEARTBEAT.md
+.openclaw/
+
+# Jupyter
+.ipynb_checkpoints/
