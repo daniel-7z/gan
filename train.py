@@ -42,7 +42,7 @@ BETA1 = 0.5
 NUM_EPOCHS = 50000
 SAVE_EPOCHS = [100, 20000, 30000, 50000]
 CHECKPOINT_INTERVAL = 5000
-LOG_INTERVAL = 1000
+LOG_INTERVAL = 100
 
 DATA_DIR = 'dataset'
 OUTPUT_DIR = 'results'
@@ -231,13 +231,37 @@ def train():
 
     G_losses = []
     D_losses = []
+    start_epoch = 1
+
+    # 嘗試從最新 checkpoint 續訓
+    checkpoints = sorted([f for f in os.listdir(OUTPUT_DIR) if f.startswith('checkpoint_') and f.endswith('.pth')])
+    if checkpoints:
+        latest_ckpt = os.path.join(OUTPUT_DIR, checkpoints[-1])
+        print(f'載入 checkpoint: {latest_ckpt}')
+        ckpt = torch.load(latest_ckpt, map_location=device, weights_only=False)
+        netG.load_state_dict(ckpt['netG'])
+        netD.load_state_dict(ckpt['netD'])
+        if 'optimizerG' in ckpt:
+            optimizerG.load_state_dict(ckpt['optimizerG'])
+        if 'optimizerD' in ckpt:
+            optimizerD.load_state_dict(ckpt['optimizerD'])
+        if 'G_losses' in ckpt:
+            G_losses = ckpt['G_losses']
+        if 'D_losses' in ckpt:
+            D_losses = ckpt['D_losses']
+        start_epoch = ckpt['epoch'] + 1
+        # 同步 scheduler
+        for _ in range(start_epoch - 1):
+            schedulerG.step()
+            schedulerD.step()
+        print(f'從 epoch {start_epoch} 續訓')
 
     start_time = time.time()
-    print(f'\n開始訓練 {NUM_EPOCHS} epochs...')
+    print(f'\n開始訓練 {NUM_EPOCHS} epochs（從 {start_epoch} 開始）...')
     print(f'儲存節點: {SAVE_EPOCHS}')
-    print('=' * 60)
+    print('=' * 60, flush=True)
 
-    for epoch in range(1, NUM_EPOCHS + 1):
+    for epoch in range(start_epoch, NUM_EPOCHS + 1):
         epoch_d_loss = 0
         epoch_g_loss = 0
         num_batches = 0
@@ -299,7 +323,7 @@ def train():
             print(f'[{epoch:>5d}/{NUM_EPOCHS}]  '
                   f'D: {avg_d:.4f}  G: {avg_g:.4f}  '
                   f'LR: {schedulerG.get_last_lr()[0]:.6f}  '
-                  f'ETA: {int(eta//3600)}h{int(eta%3600//60)}m')
+                  f'ETA: {int(eta//3600)}h{int(eta%3600//60)}m', flush=True)
 
         # 儲存指定節點
         if epoch in SAVE_EPOCHS:

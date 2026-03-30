@@ -1,0 +1,69 @@
+🐦 黑冠麻鷺 GAN 生成器
+========================================
+已有 100 張圖片，跳過下載
+裝置: cuda
+GPU: NVIDIA GeForce RTX 3070
+資料集: 100 張
+Batch 數/epoch: 1
+Generator 參數: 3,576,704
+Discriminator 參數: 2,765,568
+載入 checkpoint: results/checkpoint_100.pth
+/home/how/.openclaw/workspace/train.py:255: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  schedulerG.step()
+/home/how/.openclaw/workspace/train.py:256: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  schedulerD.step()
+從 epoch 101 續訓
+
+開始訓練 50000 epochs（從 101 開始）...
+儲存節點: [100, 20000, 30000, 50000]
+============================================================
+[  200/50000]  D: 0.3861  G: 0.3516  LR: 0.000200  ETA: 4h39m
+[  300/50000]  D: 0.3516  G: 0.3336  LR: 0.000200  ETA: 6h7m
+[  400/50000]  D: 1.0210  G: 0.4073  LR: 0.000200  ETA: 6h50m
+[  500/50000]  D: 0.3921  G: 0.3318  LR: 0.000200  ETA: 7h15m
+[  600/50000]  D: 0.3761  G: 0.3502  LR: 0.000200  ETA: 7h31m
+[  700/50000]  D: 0.6415  G: 0.5052  LR: 0.000200  ETA: 7h43m
+[  800/50000]  D: 0.3405  G: 0.3293  LR: 0.000200  ETA: 7h51m
+[  900/50000]  D: 0.3437  G: 0.3337  LR: 0.000200  ETA: 7h58m
+[ 1000/50000]  D: 0.3411  G: 0.3269  LR: 0.000200  ETA: 8h3m
+[ 1100/50000]  D: 0.4212  G: 0.3686  LR: 0.000200  ETA: 8h8m
+[ 1200/50000]  D: 0.6198  G: 3.5559  LR: 0.000200  ETA: 8h12m
+[ 1300/50000]  D: 0.9111  G: 2.4035  LR: 0.000200  ETA: 8h15m
+[ 1400/50000]  D: 0.8115  G: 3.6829  LR: 0.000200  ETA: 8h18m
+[ 1500/50000]  D: 0.7788  G: 2.0815  LR: 0.000200  ETA: 8h21m
+[ 1600/50000]  D: 0.9200  G: 1.8630  LR: 0.000200  ETA: 8h23m
+[ 1700/50000]  D: 0.9369  G: 2.2697  LR: 0.000200  ETA: 8h24m
+[ 1800/50000]  D: 0.9138  G: 2.0256  LR: 0.000200  ETA: 8h24m
+[ 1900/50000]  D: 0.7452  G: 1.5594  LR: 0.000200  ETA: 8h25m
+[ 2000/50000]  D: 0.9350  G: 1.2006  LR: 0.000200  ETA: 8h25m
+[ 2100/50000]  D: 1.0365  G: 1.2592  LR: 0.000200  ETA: 8h25m
+[ 2200/50000]  D: 0.7775  G: 1.0770  LR: 0.000200  ETA: 8h25m
+[ 2300/50000]  D: 0.8550  G: 1.0494  LR: 0.000200  ETA: 8h25m
+[ 2400/50000]  D: 0.8404  G: 0.9653  LR: 0.000200  ETA: 8h26m
+[ 2500/50000]  D: 0.7836  G: 1.0958  LR: 0.000200  ETA: 8h25m
+[ 2600/50000]  D: 0.8879  G: 1.2312  LR: 0.000200  ETA: 8h25m
+[ 2700/50000]  D: 0.9618  G: 1.0156  LR: 0.000200  ETA: 8h25m
+[ 2800/50000]  D: 0.8729  G: 1.0260  LR: 0.000200  ETA: 8h25m
+[ 2900/50000]  D: 1.0195  G: 0.8649  LR: 0.000200  ETA: 8h24m
+[ 3000/50000]  D: 0.8096  G: 1.0795  LR: 0.000200  ETA: 8h24m
+[ 3100/50000]  D: 0.8019  G: 1.0652  LR: 0.000200  ETA: 8h23m
+[ 3200/50000]  D: 0.7730  G: 1.0858  LR: 0.000200  ETA: 8h22m
+[ 3300/50000]  D: 0.8354  G: 1.2069  LR: 0.000200  ETA: 8h22m
+[ 3400/50000]  D: 0.8777  G: 1.0610  LR: 0.000200  ETA: 8h21m
+[ 3500/50000]  D: 0.8400  G: 1.3126  LR: 0.000200  ETA: 8h20m
+[ 3600/50000]  D: 0.8237  G: 1.1500  LR: 0.000200  ETA: 8h20m
+[ 3700/50000]  D: 0.8327  G: 1.2045  LR: 0.000200  ETA: 8h19m
+[ 3800/50000]  D: 0.8704  G: 1.2617  LR: 0.000200  ETA: 8h18m
+[ 3900/50000]  D: 0.8895  G: 1.2881  LR: 0.000200  ETA: 8h17m
+[ 4000/50000]  D: 0.8325  G: 1.2901  LR: 0.000200  ETA: 8h17m
+[ 4100/50000]  D: 1.2222  G: 1.3981  LR: 0.000200  ETA: 8h16m
+[ 4200/50000]  D: 2.0289  G: 2.9376  LR: 0.000200  ETA: 8h15m
+[ 4300/50000]  D: 0.7752  G: 1.4027  LR: 0.000200  ETA: 8h14m
+[ 4400/50000]  D: 1.5074  G: 3.3630  LR: 0.000200  ETA: 8h13m
+[ 4500/50000]  D: 0.8213  G: 1.6219  LR: 0.000200  ETA: 8h12m
+[ 4600/50000]  D: 1.2901  G: 1.4486  LR: 0.000200  ETA: 8h11m
+[ 4700/50000]  D: 0.6946  G: 1.5400  LR: 0.000200  ETA: 8h11m
+[ 4800/50000]  D: 0.7605  G: 1.7169  LR: 0.000200  ETA: 8h10m
+[ 4900/50000]  D: 0.7189  G: 1.5504  LR: 0.000200  ETA: 8h9m
+[ 5000/50000]  D: 0.6688  G: 1.7495  LR: 0.000200  ETA: 8h8m
+[ 5100/50000]  D: 0.6637  G: 1.7083  LR: 0.000200  ETA: 8h8m
