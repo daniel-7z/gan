@@ -8,3 +8,8 @@ HEARTBEAT.md
 
 # Jupyter
 .ipynb_checkpoints/
+
+# 訓練資料與模型（太大不推）
+dataset/
+results/checkpoint_*.pth
+__pycache__/
