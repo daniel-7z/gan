@@ -31,10 +31,12 @@
 | 項目 | 值 |
 |------|------|
 | 總 Epochs | 50,000 |
+| 資料集大小 | 100 張 |
 | Batch Size | 64 |
 | Generator LR | 0.0002 |
 | Discriminator LR | 0.0001 |
 | LR Scheduler | StepLR (每 15,000 步 ×0.5) |
+| 總訓練時間 | 9.2 小時 |
 
 ### 穩定訓練技巧
 
@@ -56,8 +58,6 @@ pip install torch torchvision matplotlib icrawler pillow numpy
 # 開始訓練
 python train.py
 ```
-
-圖片會自動從網路下載。訓練結果儲存在 `results/` 目錄。
 
 ### 用訓練好的模型生成圖片
 
